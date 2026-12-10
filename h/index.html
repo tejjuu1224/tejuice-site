@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Weekend Hitlist · PlanQuests</title>
+<title>A hitlist for you · PlanQuests</title>
 <link rel="stylesheet" href="../style.css">
 <style>
   main { text-align: center; padding-top: 56px; }
@@ -12,16 +12,55 @@
   .button { display: block; margin: 24px auto 12px; max-width: 320px; padding: 16px 20px; font-size: 1.05rem; }
   @media (prefers-color-scheme: dark) { .button { color: #14121a; } } /* white on the light coral is too faint */
   [hidden] { display: none !important; }
+
+  /* Festive look (founder's "Cozy Christmas Finds" design, 2026-12-10), only for lists marked festive below.
+     Always dark: espresso background, amber glow, champagne-gold accents. */
+  .festive { --bg: #14110F; --text: #F5EFE6; --muted: #A89F91; --accent: #E6C28B; background: #14110F; color: #F5EFE6;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .festive main { position: relative; z-index: 1; max-width: 448px; min-height: 100vh; min-height: 100svh; padding: 40px 20px;
+    display: flex; flex-direction: column; justify-content: center; }
+  .glow, .speck, .emblem { display: none; }
+  .festive .glow { display: block; position: fixed; top: -96px; left: 50%; transform: translateX(-50%); width: 320px; height: 256px;
+    border-radius: 50%; background: rgba(66, 44, 3, 0.5); filter: blur(64px); pointer-events: none; z-index: 0; }
+  .festive .speck { display: block; position: fixed; width: 4px; height: 4px; border-radius: 50%; background: #E6C28B; pointer-events: none; z-index: 0; }
+  .festive .emblem { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0 auto 12px;
+    border-radius: 50%; background: rgba(30, 25, 22, 0.8); border: 1px solid rgba(230, 194, 139, 0.2);
+    box-shadow: 0 10px 15px -3px rgba(20, 17, 15, 0.6); color: #E6C28B; }
+  .festive .label { margin: 0 0 24px; font-size: 12px; line-height: 16px; letter-spacing: 0.1em; font-weight: 600; color: #A89F91; }
+  .festive h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 32px; line-height: 38px; letter-spacing: -0.4px;
+    color: #F5EFE6; margin: 0 0 12px; text-wrap: balance; }
+  @media (min-width: 640px) { .festive h1 { font-size: 40px; line-height: 48px; letter-spacing: -0.5px; } }
+  .festive section > p { font-size: 15px; line-height: 23px; color: #A89F91; text-wrap: pretty; }
+  .festive .button { width: 100%; max-width: 320px; margin: 32px auto 16px; padding: 12px 32px; border-radius: 999px; background: #E6C28B; color: #14110F;
+    font-size: 14px; line-height: 18px; font-weight: 600; box-shadow: 0 10px 15px -3px rgba(20, 17, 15, 0.6); transition: background-color 150ms ease-out; }
+  .festive .button:hover { background: #F5EFE6; }
+  .festive .button:active { opacity: 0.9; }
+  .festive .button:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(230, 194, 139, 0.5); }
+  .festive section > p.muted { font-size: 13px; line-height: 19px; margin: 8px 0; }
+  .festive section > p.muted + p.muted { color: rgba(168, 159, 145, 0.8); }
+  .festive a:not(.button) { color: #E6C28B; text-underline-offset: 4px; }
+  .festive a:not(.button):hover { color: #F5EFE6; }
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
+<div class="speck" aria-hidden="true" style="top:160px;right:48px;opacity:.3"></div>
+<div class="speck" aria-hidden="true" style="bottom:176px;left:64px;opacity:.25"></div>
+<div class="speck" aria-hidden="true" style="bottom:128px;right:80px;opacity:.2"></div>
 <main>
-  <!-- Weekend Hitlist hand-off (D74). Only hands the list to the app; the app shows every spot before anything is added. -->
+  <!-- Hitlist hand-off (D74). Only hands the list to the app; the app shows every save before anything is added. -->
+  <div class="emblem" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.2 2.4L16 6l-2.1 1.6L14.5 10 12 8.7 9.5 10l.6-2.4L8 6l2.8-.6L12 3z"/>
+      <path d="M12 9.5L7 15h3.2L6.5 19.5h11L13.8 15H17l-5-5.5z"/>
+      <path d="M12 19.5V22"/>
+    </svg>
+  </div>
   <p class="label">PLANQUESTS</p>
 
   <section id="open" hidden>
-    <h1>A Weekend Hitlist for you</h1>
-    <p>Tap below to open it in PlanQuests. You will see every spot before anything is added.</p>
+    <h1 id="open-title">A hitlist for you</h1>
+    <p id="open-intro">Tap below to open it in PlanQuests. You will see every spot before anything is added.</p>
     <a id="open-button" class="button" href="#">Open in PlanQuests</a>
     <p class="muted">Don't have PlanQuests yet? <a class="play-link" href="#">Get it on Google Play</a>, then tap the link in WhatsApp again.</p>
     <p class="muted">If nothing happens, open this page in Chrome and tap again.</p>
@@ -55,6 +94,29 @@
     var show = function (id) {
       ['open', 'install', 'not-android', 'broken'].forEach(function (s) { document.getElementById(s).hidden = s !== id; });
     };
+    // Lists with their own heading. Others get the plain "A hitlist for you".
+    var LISTS = {
+      'weekend-1': { title: 'A Weekend Hitlist for you' },
+      'cozy-christmas-finds': {
+        title: 'Cozy Christmas Finds',
+        intro: 'Warm cafés, festive treats and a few ideas for the season. Tap below to open it in PlanQuests. You will see every save before anything is added.',
+        festive: true
+      }
+    };
+    var list = Object.prototype.hasOwnProperty.call(LISTS, slug) ? LISTS[slug] : null;
+    if (list) {
+      document.getElementById('open-title').textContent = list.title;
+      if (list.intro) document.getElementById('open-intro').textContent = list.intro;
+      document.title = list.title + ' · PlanQuests';
+      if (list.festive) {
+        document.body.classList.add('festive');
+        var fonts = document.createElement('link');
+        fonts.rel = 'stylesheet';
+        fonts.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;600&display=swap';
+        document.head.appendChild(fonts);
+      }
+    }
+
     var play = PLAY_TESTING_LINK.indexOf('https://') === 0 ? PLAY_TESTING_LINK : STORE_PAGE;
     document.querySelectorAll('.play-link').forEach(function (a) { a.href = play; });
 
